@@ -1,0 +1,54 @@
+#!/bin/sh
+# agy-fast — optional explicit-low launcher for Antigravity CLI.
+# The Neon Turbo plugin adapts to every effort tier on its own; use normal
+# `agy` to keep your current model/effort selection. This script is only for
+# intentionally starting a session at a fixed lower effort.
+# Default: --effort low. Model is inherited from your current Antigravity selection.
+# Environment:
+#   NEON_TURBO_EFFORT  low|medium|high|xhigh|max (default low)
+#   NEON_TURBO_MODEL   optional model id, e.g. gemini-4-neon-low
+#   NEON_TURBO_AGY     optional absolute path to the real agy binary
+set -eu
+
+AGY_BIN="${NEON_TURBO_AGY:-}"
+if [ -z "$AGY_BIN" ]; then
+  if [ -x /usr/local/bin/agy ]; then
+    AGY_BIN=/usr/local/bin/agy
+  else
+    AGY_BIN="$(command -v agy 2>/dev/null || true)"
+  fi
+fi
+if [ -z "$AGY_BIN" ]; then
+  echo "agy-fast: agy not found in PATH" >&2
+  exit 127
+fi
+
+EFFORT="${NEON_TURBO_EFFORT:-low}"
+MODEL="${NEON_TURBO_MODEL:-}"
+
+# Utility subcommands take no session model/effort flags; pass them through.
+case "${1:-}" in
+  plugin|plugins|models|mcp|login|logout|update|usage|conversations|changelog|install|remote-control|server|agentview|mic-serve|help)
+    exec "$AGY_BIN" "$@"
+    ;;
+esac
+
+seen_effort=0
+seen_model=0
+for arg in "$@"; do
+  case "$arg" in
+    --effort|--effort=*) seen_effort=1 ;;
+    --model|--model=*) seen_model=1 ;;
+  esac
+done
+
+if [ "$seen_effort" -eq 0 ] && [ "$seen_model" -eq 0 ] && [ -n "$MODEL" ]; then
+  exec "$AGY_BIN" --model "$MODEL" --effort "$EFFORT" "$@"
+fi
+if [ "$seen_effort" -eq 0 ]; then
+  exec "$AGY_BIN" --effort "$EFFORT" "$@"
+fi
+if [ "$seen_model" -eq 0 ] && [ -n "$MODEL" ]; then
+  exec "$AGY_BIN" --model "$MODEL" "$@"
+fi
+exec "$AGY_BIN" "$@"

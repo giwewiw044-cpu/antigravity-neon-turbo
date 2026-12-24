@@ -1,0 +1,15 @@
+{
+  "name": "neon-turbo",
+  "displayName": "Neon Turbo · 档位自适应执行",
+  "description": "让 Gemini Neon 在每个思考档位都自动匹配节奏：Low 快、Medium 均衡、High 深入、XHigh/Max 完整，并减少空转、重复探索和松散版式。",
+  "version": "1.1.0",
+  "author": {
+    "name": "czcdr"
+  },
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "按当前思考档位执行这个任务，先做，再报告改动与验证结果",
+    "把这个大任务拆成最少步骤并直接开始第一步",
+    "检查当前项目并按当前档位给出合适的修复深度"
+  ]
+}

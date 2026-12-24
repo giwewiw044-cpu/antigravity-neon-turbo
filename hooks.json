@@ -1,0 +1,19 @@
+{
+  "neon-turbo-reminder": {
+    "enabled": true,
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "python3 hooks/neon_turbo.py session-start",
+        "timeout": 5
+      }
+    ],
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "python3 hooks/neon_turbo.py pre-invocation",
+        "timeout": 5
+      }
+    ]
+  }
+}
