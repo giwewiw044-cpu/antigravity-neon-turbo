@@ -199,4 +199,4 @@ Neon Turbo is a local plugin for Google Antigravity's Gemini Neon that adapts to
 
 ## License
 
-[MIT](LICENSE) © 2026 czcdr
+[MIT](LICENSE) © 2026 Xavier

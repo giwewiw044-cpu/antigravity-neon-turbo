@@ -4,7 +4,7 @@
   "description": "让 Gemini Neon 在每个思考档位都自动匹配节奏：Low 快、Medium 均衡、High 深入、XHigh/Max 完整，并减少空转、重复探索和松散版式。",
   "version": "1.1.0",
   "author": {
-    "name": "czcdr"
+    "name": "Xavier"
   },
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
