@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.2.0 — 2026-12-25
+
+### Added
+
+- **Turbo Guard 工具层守卫**：`PreToolUse` 拦截同一回合内相同工具 + 相同参数的重复读取/搜索/命令（读取、搜索、只读命令、已成功/执行中的 `run_command`）。
+- 按档位的每回合探索预算：Low 6、Medium 10、High 18、XHigh 30、Max 40、Auto 10；超限后继续探索工具会被拒绝，并提示先动手或汇报。
+- 写入/编辑/补丁及带写入语义的 shell 命令会清空重复记录并重置探索预算；失败调用可重试（`PostToolUse` 处理 error）。
+- 探索达到 70% 预算时，在下次模型调用前注入一次提醒。
+- 环境变量控制：`NEON_TURBO_GUARD=0`、`NEON_TURBO_DEDUPE=0`、`NEON_TURBO_BUDGET_<TIER>=N`。
+- 新增 37 项 hook 检查（总计 41 项），覆盖重复拦截、预算、重试、重置、档位切换与开关。
+
+### Changed
+
+- `hooks.json` 增加 `PreToolUse` / `PostToolUse` 全工具匹配。
+- README 新增「特色：Turbo Guard」与守卫排障说明。
+
 ## 1.1.0 — 2026-12-24
 
 ### Changed

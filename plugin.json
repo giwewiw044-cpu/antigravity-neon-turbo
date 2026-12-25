@@ -1,8 +1,8 @@
 {
   "name": "neon-turbo",
   "displayName": "Neon Turbo · 档位自适应执行",
-  "description": "让 Gemini Neon 在每个思考档位都自动匹配节奏：Low 快、Medium 均衡、High 深入、XHigh/Max 完整，并减少空转、重复探索和松散版式。",
-  "version": "1.1.0",
+  "description": "让 Gemini Neon 在每个思考档位自动匹配节奏，并内置工具层 Turbo Guard：拦截重复读取/搜索/命令、按档位限制探索预算、超限先动手或汇报。",
+  "version": "1.2.0",
   "author": {
     "name": "Xavier"
   },

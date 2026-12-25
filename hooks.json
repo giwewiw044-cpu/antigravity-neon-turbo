@@ -14,6 +14,30 @@
         "command": "python3 hooks/neon_turbo.py pre-invocation",
         "timeout": 5
       }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 hooks/neon_turbo.py pre-tool-use",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 hooks/neon_turbo.py post-tool-use",
+            "timeout": 5
+          }
+        ]
+      }
     ]
   }
 }
